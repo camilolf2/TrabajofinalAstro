@@ -1,0 +1,58 @@
+[
+  {
+    "id": "freedom-planet",
+    "title": "Freedom Planet",
+    "tagline": "Un aire fresco para los plataformas indie.",
+    "description": "Aventura de plataformas con combate: una chica dragón y sus amigas enfrentan una invasión alienígena con habilidades de lucha únicas.",
+    "longDescription": "Freedom Planet es un juego de plataformas de acción inspirado en los clásicos de 16 bits. Acompañá a Lilac, Carol y Milla en una aventura de alta velocidad por el mundo de Avalice, donde una fuerza alienígena amenaza con desatar una guerra antigua. Cada heroína tiene su propio estilo de juego: velocidad, combate cuerpo a cuerpo o exploración estratégica.",
+    "image": "/images/FP1MonitorBanner.png",
+    "genre": "Plataformas de acción",
+    "platforms": ["PC", "Nintendo Switch", "PlayStation 4", "Wii U"],
+    "status": "Disponible",
+    "releaseYear": 2014,
+    "features": ["Tres personajes jugables", "Combate veloz y acrobático", "Modo aventura y modo clásico", "Banda sonora inspirada en la era de 16 bits"],
+    "theme": "aqua"
+  },
+  {
+    "id": "freedom-planet-2",
+    "title": "Freedom Planet 2",
+    "tagline": "La secuela que define la identidad de la saga.",
+    "description": "Las heroínas de Avalice enfrentan su mayor reto: un terror ancestral despertó de las profundidades del océano y la guerra es inminente.",
+    "longDescription": "Freedom Planet 2 amplía todo lo que hizo especial al original: escenarios más grandes, un sistema de combate más profundo y una historia con mucho más peso. Avalice está al borde de la guerra cuando Merga, una antigua amenaza acuática, regresa. Las cuatro heroínas deben unir fuerzas para proteger su hogar.",
+    "image": "/images/FP2MonitorBanner.png",
+    "genre": "Plataformas de acción",
+    "platforms": ["PC", "Nintendo Switch", "PlayStation 4", "PlayStation 5", "Xbox"],
+    "status": "Disponible",
+    "releaseYear": 2022,
+    "features": ["Cuatro heroínas jugables", "Niveles amplios y explorables", "Guardado cruzado y 60 fps", "Jefes épicos en múltiples fases"],
+    "theme": "violet"
+  },
+  {
+    "id": "grapple-force-rena",
+    "title": "Grapple Force Rena",
+    "tagline": "Enganchate a la acción.",
+    "description": "Alegre plataformas de acción. Acompañá a Rena, una niña con brazaletes mágicos que le permiten engancharse a todo con un rayo-garfio.",
+    "longDescription": "Grapple Force Rena es un colorido juego de plataformas de acción centrado en una mecánica única: el rayo-garfio. Rena puede engancharse a enemigos, superficies y objetos para moverse con estilo y resolver cada situación de forma creativa. Es una aventura alegre, rápida y llena de personalidad.",
+    "image": "/images/GFRMonitorBanner.jpg",
+    "genre": "Plataformas de acción",
+    "platforms": ["PC", "Nintendo Switch"],
+    "status": "Disponible",
+    "releaseYear": 2018,
+    "features": ["Mecánica única de rayo-garfio", "Cursores y habilidades desbloqueables", "Estilo artístico colorido", "Diseño de niveles centrado en el movimiento"],
+    "theme": "sunset"
+  },
+  {
+    "id": "petal-crash-2",
+    "title": "Petal Crash 2",
+    "tagline": "El puzle florece de nuevo.",
+    "description": "La secuela del colorido juego de puzles de acción, con nuevas mecánicas, más personajes y modos competitivos.",
+    "longDescription": "Petal Crash 2 toma la fórmula original de puzles en bloques y la hace crecer con nuevas reglas, personajes y formas de competir. Fácil de aprender y difícil de dominar, está pensado para partidas rápidas y para quienes buscan profundidad estratégica.",
+    "image": "/images/FP1MonitorBanner.png",
+    "genre": "Puzle de acción",
+    "platforms": ["PC", "Nintendo Switch"],
+    "status": "En desarrollo",
+    "releaseYear": 2026,
+    "features": ["Nuevos personajes y habilidades", "Modos local y en línea", "Reglas ampliadas de puzle", "Estética floral vibrante"],
+    "theme": "rose"
+  }
+]
