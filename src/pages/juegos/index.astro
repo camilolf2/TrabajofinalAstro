@@ -26,7 +26,7 @@ const statuses = [...new Set(games.map((g) => g.status))];
       </div>
     ) : (
       <>
-        <div class="mb-8 grid grid-cols-1 items-end gap-5 rounded-card border border-line bg-surface p-6 shadow-soft md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]" aria-label="Filtros de juegos">
+        <div class="mb-8 grid grid-cols-1 items-end gap-5 rounded-card border border-line bg-surface p-6 shadow-soft md:grid-cols-2 lg:grid-filters-2" aria-label="Filtros de juegos">
           <label class="flex flex-col gap-2">
             <span class="font-display text-label font-bold tracking-wider text-text-label uppercase">Género</span>
             <select class="input-base" id="game-genre">

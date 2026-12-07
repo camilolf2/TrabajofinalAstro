@@ -14,7 +14,7 @@ const latestPosts = (await getCollection('posts')).sort(byDateDesc).slice(0, 3).
 <PageLayout title="GalaxyTrail - Estudio Indie">
   <section class="page-band relative overflow-hidden border-b border-line px-5 pt-22 pb-19 text-center md:px-8 md:pt-34 md:pb-30">
     <div class="starfield pointer-events-none absolute inset-0 animate-twinkle opacity-70" aria-hidden="true"></div>
-    <div class="absolute top-8 left-1/2 h-px w-[min(720px,calc(100%-3rem))] -translate-x-1/2 bg-linear-to-r from-transparent via-accent-line to-transparent" aria-hidden="true"></div>
+    <div class="absolute top-8 left-1/2 h-px w-hero-line -translate-x-1/2 bg-linear-to-r from-transparent via-accent-line to-transparent" aria-hidden="true"></div>
     <div class="relative z-10">
       <p class="kicker mb-7 justify-center">GalaxyTrail · Estudio Indie</p>
       <h1 class="mx-auto mb-7 max-w-hero-title font-display text-hero text-balance text-ink">Te traemos lo mejor en juegos de estilo retro</h1>
@@ -26,7 +26,7 @@ const latestPosts = (await getCollection('posts')).sort(byDateDesc).slice(0, 3).
     </div>
   </section>
 
-  <section class="mx-auto max-w-page px-5 pt-22 pb-22 md:px-8 js:translate-y-6 js:opacity-0 js:transition-[opacity,transform] js:duration-500 js:revealed:translate-y-0 js:revealed:opacity-100" data-reveal>
+  <section class="mx-auto max-w-page px-5 pt-22 pb-22 md:px-8 js:translate-y-6 js:opacity-0 js:transition js:duration-500 js:revealed:translate-y-0 js:revealed:opacity-100" data-reveal>
     <div class="mb-8 flex flex-wrap items-end justify-between gap-6">
       <div>
         <p class="kicker mb-0">Catálogo</p>
@@ -39,7 +39,7 @@ const latestPosts = (await getCollection('posts')).sort(byDateDesc).slice(0, 3).
     </div>
   </section>
 
-  <section class="mx-auto max-w-page px-5 pt-4 pb-22 md:px-8 js:translate-y-6 js:opacity-0 js:transition-[opacity,transform] js:duration-500 js:revealed:translate-y-0 js:revealed:opacity-100" data-reveal>
+  <section class="mx-auto max-w-page px-5 pt-4 pb-22 md:px-8 js:translate-y-6 js:opacity-0 js:transition js:duration-500 js:revealed:translate-y-0 js:revealed:opacity-100" data-reveal>
     <div class="mb-8 flex flex-wrap items-end justify-between gap-6">
       <div>
         <p class="kicker mb-0">Blog</p>
@@ -47,12 +47,12 @@ const latestPosts = (await getCollection('posts')).sort(byDateDesc).slice(0, 3).
       </div>
       <a class="post-link" href="/blog/">Ir al blog →</a>
     </div>
-    <div class="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-stretch gap-7">
+    <div class="grid grid-cards items-stretch gap-7">
       {latestPosts.map((post) => <PostCard post={post} />)}
     </div>
   </section>
 
-  <section class="mx-auto max-w-page px-5 pt-4 pb-22 md:px-8 js:translate-y-6 js:opacity-0 js:transition-[opacity,transform] js:duration-500 js:revealed:translate-y-0 js:revealed:opacity-100" id="ofertas" data-reveal>
+  <section class="mx-auto max-w-page px-5 pt-4 pb-22 md:px-8 js:translate-y-6 js:opacity-0 js:transition js:duration-500 js:revealed:translate-y-0 js:revealed:opacity-100" id="ofertas" data-reveal>
     <div class="mb-8 flex flex-wrap items-end justify-between gap-6">
       <div>
         <p class="kicker mb-0">Datos en vivo · API externa</p>

@@ -4,6 +4,7 @@
 @custom-variant js (html.js &);
 @custom-variant revealed (&[data-revealed]);
 @custom-variant open (&[data-open]);
+@custom-variant current (&[aria-current="page"]);
 
 @theme {
   --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
@@ -182,6 +183,50 @@
   --tracking-kicker: 0.2em;
   --shadow-focus: 0 0 0 4px var(--color-accent-glow);
   --container-welcome: 1160px;
+  --width-hero-line: min(720px, calc(100% - 3rem));
+  --scale-nav: 0.92;
+  --scale-zoom: 1.03;
+  --content-feature: '▹';
+  --content-empty: "";
+}
+
+/* Columnas de cuadrícula con nombre semántico */
+@utility grid-cards {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+@utility grid-phone {
+  grid-template-columns: 1fr 110px;
+}
+@utility grid-footer {
+  grid-template-columns: 1.4fr 1fr 1fr;
+}
+@utility grid-filters {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+}
+@utility grid-filters-2 {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+}
+@utility grid-detail {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+}
+@utility grid-meta {
+  grid-template-columns: 120px 1fr;
+}
+@utility grid-aside {
+  grid-template-columns: 280px 1fr;
+}
+@utility grid-thumb {
+  grid-template-columns: 220px 1fr;
+}
+
+/* Contenido de artículo: estilos de párrafos sin selectores arbitrarios */
+@utility post-body {
+  & p {
+    margin-bottom: 1.375rem;
+    font-size: var(--text-body);
+    line-height: var(--leading-post);
+    color: var(--color-text-post);
+  }
 }
 
 /* Componentes compartidos: se usan como clases de utilidad en las plantillas */

@@ -36,30 +36,30 @@ const { game, relatedGames, relatedPosts } = Astro.props;
     </div>
   </section>
 
-  <section class="mx-auto grid max-w-page grid-cols-1 items-start gap-10 px-5 pt-14 pb-8 md:px-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-    <div class="js:translate-y-6 js:opacity-0 js:transition-[opacity,transform] js:duration-500 js:revealed:translate-y-0 js:revealed:opacity-100 overflow-hidden rounded-card border border-line shadow-media" data-reveal>
+  <section class="mx-auto grid max-w-page grid-cols-1 items-start gap-10 px-5 pt-14 pb-8 md:px-8 lg:grid-detail">
+    <div class="js:translate-y-6 js:opacity-0 js:transition js:duration-500 js:revealed:translate-y-0 js:revealed:opacity-100 overflow-hidden rounded-card border border-line shadow-media" data-reveal>
       <div class={`${bannerClass(game.theme)} leading-none`}>
         <img class="block h-auto w-full" src={game.image} alt={game.title} />
       </div>
     </div>
 
-    <div class="js:translate-y-6 js:opacity-0 js:transition-[opacity,transform] js:duration-500 js:revealed:translate-y-0 js:revealed:opacity-100 js:revealed:delay-100 rounded-card border border-line bg-surface p-8 shadow-card" data-reveal>
+    <div class="js:translate-y-6 js:opacity-0 js:transition js:duration-500 js:revealed:translate-y-0 js:revealed:opacity-100 js:revealed:delay-100 rounded-card border border-line bg-surface p-8 shadow-card" data-reveal>
       <p class="mb-5 border-l-3 border-quote-border pl-4 text-base italic leading-relaxed text-text-quote">"{game.tagline}"</p>
       <h2 class="mb-5 font-display text-2xl text-ink">Ficha del juego</h2>
       <dl class="grid gap-0">
-        <div class="grid grid-cols-[120px_1fr] gap-4 border-b border-line-light py-3.5 last:border-b-0">
+        <div class="grid grid-meta gap-4 border-b border-line-light py-3.5 last:border-b-0">
           <dt class="font-display text-meta font-bold tracking-wider text-ink-soft uppercase">Género</dt>
           <dd class="m-0 leading-body text-ink-muted">{game.genre}</dd>
         </div>
-        <div class="grid grid-cols-[120px_1fr] gap-4 border-b border-line-light py-3.5 last:border-b-0">
+        <div class="grid grid-meta gap-4 border-b border-line-light py-3.5 last:border-b-0">
           <dt class="font-display text-meta font-bold tracking-wider text-ink-soft uppercase">Estado</dt>
           <dd class="m-0 leading-body text-ink-muted">{game.status}</dd>
         </div>
-        <div class="grid grid-cols-[120px_1fr] gap-4 border-b border-line-light py-3.5 last:border-b-0">
+        <div class="grid grid-meta gap-4 border-b border-line-light py-3.5 last:border-b-0">
           <dt class="font-display text-meta font-bold tracking-wider text-ink-soft uppercase">Lanzamiento</dt>
           <dd class="m-0 leading-body text-ink-muted">{game.releaseYear}</dd>
         </div>
-        <div class="grid grid-cols-[120px_1fr] gap-4 border-b border-line-light py-3.5 last:border-b-0">
+        <div class="grid grid-meta gap-4 border-b border-line-light py-3.5 last:border-b-0">
           <dt class="font-display text-meta font-bold tracking-wider text-ink-soft uppercase">Plataformas</dt>
           <dd class="m-0 leading-body text-ink-muted">{game.platforms.join(', ')}</dd>
         </div>
@@ -67,7 +67,7 @@ const { game, relatedGames, relatedPosts } = Astro.props;
 
       <h3 class="mt-7 mb-4 font-display text-base tracking-wider text-ink uppercase">Características</h3>
       <ul class="mb-2 flex flex-col gap-2.5">
-        {game.features.map((feature) => <li class="relative pl-4.5 leading-body text-ink-muted before:absolute before:left-0 before:text-sm before:text-accent before:content-['▹']">{feature}</li>)}
+        {game.features.map((feature) => <li class="relative pl-4.5 leading-body text-ink-muted before:absolute before:left-0 before:text-sm before:text-accent before:content-(--content-feature)">{feature}</li>)}
       </ul>
       <a class="btn btn-sm" href="/juegos/">Volver al catálogo</a>
     </div>
@@ -79,7 +79,7 @@ const { game, relatedGames, relatedPosts } = Astro.props;
       <h2 class="mt-2 font-display text-section text-ink">Noticias relacionadas</h2>
     </div>
     {relatedPosts.length > 0 ? (
-      <div class="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-stretch gap-7">
+      <div class="grid grid-cards items-stretch gap-7">
         {relatedPosts.map((post) => <PostCard post={post} />)}
       </div>
     ) : (
@@ -100,7 +100,7 @@ const { game, relatedGames, relatedPosts } = Astro.props;
     {relatedGames.length > 0 ? (
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         {relatedGames.map((item) => (
-          <a class="group grid overflow-hidden rounded-card border border-line bg-surface no-underline shadow-soft transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-border-hover hover:shadow-lift grid-cols-1 sm:grid-cols-[220px_1fr]" href={`/juegos/${item.id}/`}>
+          <a class="group grid overflow-hidden rounded-card border border-line bg-surface no-underline shadow-soft transition duration-300 hover:-translate-y-1 hover:border-border-hover hover:shadow-lift grid-cols-1 sm:grid-thumb" href={`/juegos/${item.id}/`}>
             <img class="h-full min-h-40 w-full bg-placeholder object-cover max-sm:h-50" src={item.image} alt={item.title} loading="lazy" />
             <div class="flex flex-col items-start justify-center gap-2 p-6">
               <span class="tag">{item.genre}</span>

@@ -12,7 +12,7 @@ const { game, variant = 'full' } = Astro.props;
 const href = `/juegos/${game.id}/`;
 ---
 <article
-  class="group flex w-full flex-col overflow-hidden rounded-card border border-line bg-surface shadow-card transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-border-hover-game hover:shadow-game-lift js:translate-y-6 js:opacity-0 js:transition-[opacity,transform,box-shadow,border-color] js:duration-500 js:revealed:translate-y-0 js:revealed:opacity-100"
+  class="group flex w-full flex-col overflow-hidden rounded-card border border-line bg-surface shadow-card transition duration-300 hover:-translate-y-1.5 hover:border-border-hover-game hover:shadow-game-lift js:translate-y-6 js:opacity-0 js:transition js:duration-500 js:revealed:translate-y-0 js:revealed:opacity-100"
   data-card
   data-genre={game.genre}
   data-status={game.status}
@@ -20,7 +20,7 @@ const href = `/juegos/${game.id}/`;
 >
   <a class="block no-underline" href={href} aria-label={`Ver detalle de ${game.title}`}>
     <div class={`${bannerClass(game.theme)} overflow-hidden leading-none`}>
-      <img class="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]" src={game.image} alt={game.title} loading="lazy" />
+      <img class="block h-auto w-full transition-transform duration-500 group-hover:scale-zoom" src={game.image} alt={game.title} loading="lazy" />
     </div>
   </a>
   <div class="flex flex-1 flex-col items-start p-7 pb-8">

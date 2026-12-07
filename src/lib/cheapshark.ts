@@ -117,9 +117,9 @@ export function renderDealCards(deals: Deal[]): string {
       const badge = savings > 0 ? `<span class="absolute top-3.5 right-3.5 rounded-md bg-deal-badge px-2.5 py-1.5 font-display text-xs font-bold tracking-wide text-surface">-${savings}%</span>` : '';
       const old = savings > 0 ? `<span class="text-sm text-deal-old line-through">$${escapeHtml(deal.normalPrice)}</span>` : '';
 
-      return `<article class="flex flex-col overflow-hidden rounded-card border border-line bg-surface shadow-soft transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.25 hover:border-border-hover hover:shadow-deal-lift">
+      return `<article class="flex flex-col overflow-hidden rounded-card border border-line bg-surface shadow-soft transition duration-300 hover:-translate-y-1.25 hover:border-border-hover hover:shadow-deal-lift">
   <a class="group relative block aspect-video overflow-hidden bg-deal-media" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Ver oferta de ${title}">
-    <img class="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" src="${escapeHtml(deal.thumb)}" alt="${title}" loading="lazy" />
+    <img class="size-full object-cover transition-transform duration-500 group-hover:scale-zoom" src="${escapeHtml(deal.thumb)}" alt="${title}" loading="lazy" />
     ${badge}
   </a>
   <div class="flex flex-1 flex-col gap-2.5 p-5">

@@ -42,12 +42,12 @@ const { Content } = await render(entry);
       <span class="mt-0 text-date font-medium tracking-wide text-ink-soft">{post.dateLabel}</span>
       {game && <a class="game-link-pill" href={`/juegos/${game.id}/`}>Juego: {game.title}</a>}
     </div>
-    <div class="js:translate-y-6 js:opacity-0 js:transition-[opacity,transform] js:duration-500 js:revealed:translate-y-0 js:revealed:opacity-100 [&_p]:mb-5.5 [&_p]:text-body [&_p]:leading-post [&_p]:text-text-post" data-reveal>
+    <div class="js:translate-y-6 js:opacity-0 js:transition js:duration-500 js:revealed:translate-y-0 js:revealed:opacity-100 post-body" data-reveal>
       <Content />
     </div>
 
     {game && (
-      <aside class="js:translate-y-6 js:opacity-0 js:transition-[opacity,transform] js:duration-500 js:revealed:translate-y-0 js:revealed:opacity-100 js:revealed:delay-100 mt-10 grid grid-cols-1 items-center gap-7 rounded-card border border-related-border bg-related-bg p-5 sm:grid-cols-[280px_1fr]" data-reveal>
+      <aside class="js:translate-y-6 js:opacity-0 js:transition js:duration-500 js:revealed:translate-y-0 js:revealed:opacity-100 js:revealed:delay-100 mt-10 grid grid-cols-1 items-center gap-7 rounded-card border border-related-border bg-related-bg p-5 sm:grid-aside" data-reveal>
         <img class="h-45 w-full rounded-xl bg-placeholder object-cover" src={game.image} alt={game.title} loading="lazy" />
         <div>
           <p class="kicker mb-0">Relacionado</p>
@@ -65,7 +65,7 @@ const { Content } = await render(entry);
       <h2 class="mt-2 font-display text-section text-ink">Más publicaciones</h2>
     </div>
     {related.length > 0 ? (
-      <div class="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-stretch gap-7">
+      <div class="grid grid-cards items-stretch gap-7">
         {related.map((item) => <PostCard post={item} />)}
       </div>
     ) : (

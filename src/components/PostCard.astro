@@ -9,7 +9,7 @@ interface Props {
 const { post, game } = Astro.props;
 ---
 <article
-  class="flex flex-col items-start rounded-card border border-line bg-surface p-7 shadow-soft transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-border-hover hover:shadow-lift js:translate-y-6 js:opacity-0 js:transition-[opacity,transform,box-shadow,border-color] js:duration-500 js:revealed:translate-y-0 js:revealed:opacity-100"
+  class="flex flex-col items-start rounded-card border border-line bg-surface p-7 shadow-soft transition duration-300 hover:-translate-y-1 hover:border-border-hover hover:shadow-lift js:translate-y-6 js:opacity-0 js:transition js:duration-500 js:revealed:translate-y-0 js:revealed:opacity-100"
   data-card
   data-tag={post.tag}
   data-game={post.gameId ?? ''}
