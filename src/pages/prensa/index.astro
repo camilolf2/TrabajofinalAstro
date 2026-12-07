@@ -2,63 +2,63 @@
 import PageLayout from '../../layouts/PageLayout.astro';
 ---
 <PageLayout title="Prensa | GalaxyTrail" description="Sumate a la lista de prensa de GalaxyTrail y recibí claves de análisis y comunicados." active="press">
-  <div class="press-page">
-    <h1>Información de Prensa</h1>
-    <p class="press-intro">Completá el formulario de abajo para sumarte a nuestra lista de prensa. Incluí tu sitio web y demás información de prensa. Los medios calificados serán incluidos en nuestras listas de distribución de claves de análisis y de comunicados de prensa.</p>
+  <div class="mx-auto max-w-contact px-5 pt-22 pb-24 md:px-8">
+    <h1 class="mb-4 text-center font-display text-title leading-title tracking-tight text-ink">Información de Prensa</h1>
+    <p class="mx-auto mb-2 max-w-form text-center text-press-intro leading-press text-ink-muted">Completá el formulario de abajo para sumarte a nuestra lista de prensa. Incluí tu sitio web y demás información de prensa. Los medios calificados serán incluidos en nuestras listas de distribución de claves de análisis y de comunicados de prensa.</p>
 
-    <form id="pressForm" class="form">
-      <div class="row">
-        <div class="field">
-          <label for="pressFirstName">Nombre *</label>
-          <input type="text" id="pressFirstName" name="firstName" required />
+    <form id="pressForm" class="mx-auto mt-10 flex max-w-form flex-col gap-4.5">
+      <div class="grid grid-cols-1 gap-4.5 sm:grid-cols-2">
+        <div class="flex flex-col gap-1.5">
+          <label class="text-label font-semibold tracking-wide text-text-form" for="pressFirstName">Nombre *</label>
+          <input class="input-base" type="text" id="pressFirstName" name="firstName" required />
         </div>
-        <div class="field">
-          <label for="pressLastName">Apellido *</label>
-          <input type="text" id="pressLastName" name="lastName" required />
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="pressCompany">Nombre de la empresa *</label>
-        <input type="text" id="pressCompany" name="company" required />
-      </div>
-
-      <div class="field">
-        <label for="pressWebsite">URL del sitio web *</label>
-        <input type="url" id="pressWebsite" name="website" placeholder="http://www.nombredelsitio.tld" required />
-      </div>
-
-      <div class="field">
-        <label for="pressEmail">Correo electrónico *</label>
-        <input type="email" id="pressEmail" name="email" required />
-      </div>
-
-      <div class="field">
-        <label for="pressPhone">Número de teléfono</label>
-        <div class="phone-row">
-          <input type="tel" id="pressPhone" name="phone" />
-          <input type="text" id="pressExt" name="ext" placeholder="ext" aria-label="Extensión" />
+        <div class="flex flex-col gap-1.5">
+          <label class="text-label font-semibold tracking-wide text-text-form" for="pressLastName">Apellido *</label>
+          <input class="input-base" type="text" id="pressLastName" name="lastName" required />
         </div>
       </div>
 
-      <div class="field">
-        <label for="pressLinkedin">Página de LinkedIn</label>
-        <input type="url" id="pressLinkedin" name="linkedin" />
+      <div class="flex flex-col gap-1.5">
+        <label class="text-label font-semibold tracking-wide text-text-form" for="pressCompany">Nombre de la empresa *</label>
+        <input class="input-base" type="text" id="pressCompany" name="company" required />
       </div>
 
-      <div class="field">
-        <label for="pressMessage">Mensaje *</label>
-        <textarea id="pressMessage" name="message" rows="4" placeholder="Incluí aquí información sobre tu publicación." required></textarea>
+      <div class="flex flex-col gap-1.5">
+        <label class="text-label font-semibold tracking-wide text-text-form" for="pressWebsite">URL del sitio web *</label>
+        <input class="input-base" type="url" id="pressWebsite" name="website" placeholder="http://www.nombredelsitio.tld" required />
       </div>
 
-      <div class="field check">
-        <input type="checkbox" id="pressVerify" name="verification" required />
-        <label for="pressVerify">Verificación *</label>
+      <div class="flex flex-col gap-1.5">
+        <label class="text-label font-semibold tracking-wide text-text-form" for="pressEmail">Correo electrónico *</label>
+        <input class="input-base" type="email" id="pressEmail" name="email" required />
       </div>
-      <p class="form-hint">Importante: Debés marcar la casilla de arriba para continuar.</p>
 
-      <button type="submit" class="btn small">Enviar formulario</button>
-      <p class="form-ok" hidden>✓ ¡Gracias! Tu formulario de prensa fue enviado (demo, sin backend).</p>
+      <div class="flex flex-col gap-1.5">
+        <label class="text-label font-semibold tracking-wide text-text-form" for="pressPhone">Número de teléfono</label>
+        <div class="grid grid-cols-[1fr_110px] gap-3">
+          <input class="input-base" type="tel" id="pressPhone" name="phone" />
+          <input class="input-base" type="text" id="pressExt" name="ext" placeholder="ext" aria-label="Extensión" />
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label class="text-label font-semibold tracking-wide text-text-form" for="pressLinkedin">Página de LinkedIn</label>
+        <input class="input-base" type="url" id="pressLinkedin" name="linkedin" />
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label class="text-label font-semibold tracking-wide text-text-form" for="pressMessage">Mensaje *</label>
+        <textarea class="input-base min-h-35 resize-y" id="pressMessage" name="message" rows="4" placeholder="Incluí aquí información sobre tu publicación." required></textarea>
+      </div>
+
+      <div class="flex flex-row items-center gap-2.5 pt-1">
+        <input class="size-4.5 cursor-pointer accent-accent" type="checkbox" id="pressVerify" name="verification" required />
+        <label class="cursor-pointer text-sm text-text-form" for="pressVerify">Verificación *</label>
+      </div>
+      <p class="-mt-1 text-sm text-ink-soft">Importante: Debés marcar la casilla de arriba para continuar.</p>
+
+      <button type="submit" class="btn btn-sm">Enviar formulario</button>
+      <p class="form-ok rounded-lg border border-success-border bg-success-bg px-4 py-3.5 font-medium text-success" hidden>✓ ¡Gracias! Tu formulario de prensa fue enviado (demo, sin backend).</p>
     </form>
   </div>
 

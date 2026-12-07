@@ -10,53 +10,49 @@ interface Props {
 const { filters = false, pageSize = 8, upperPrice = 30 } = Astro.props;
 const titles = (await getCollection('games')).map((g) => g.data.title);
 ---
-<div
-  class="deals-panel"
-  data-deals-panel
-  data-titles={JSON.stringify(titles)}
-  data-page-size={pageSize}
-  data-upper-price={upperPrice}
->
+<div data-deals-panel data-titles={JSON.stringify(titles)} data-page-size={pageSize} data-upper-price={upperPrice}>
   {filters && (
-    <div class="filters" aria-label="Filtros de ofertas">
-      <label class="filter-field">
-        <span>Precio máximo</span>
-        <select data-deal-price>
+    <div class="mb-8 grid grid-cols-1 items-end gap-5 rounded-card border border-line bg-surface p-6 shadow-soft md:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)_auto]" aria-label="Filtros de ofertas">
+      <label class="flex flex-col gap-2">
+        <span class="font-display text-label font-bold tracking-wider text-text-label uppercase">Precio máximo</span>
+        <select class="input-base" data-deal-price>
           <option value="10">Hasta US$10</option>
           <option value="20">Hasta US$20</option>
           <option value="30" selected>Hasta US$30</option>
         </select>
       </label>
-      <label class="filter-field">
-        <span>Ordenar por</span>
-        <select data-deal-sort>
+      <label class="flex flex-col gap-2">
+        <span class="font-display text-label font-bold tracking-wider text-text-label uppercase">Ordenar por</span>
+        <select class="input-base" data-deal-sort>
           <option value="DealRating" selected>Mejor valoradas</option>
           <option value="Savings">Mayor descuento</option>
           <option value="Price">Precio más bajo</option>
           <option value="Metacritic">Puntaje Metacritic</option>
         </select>
       </label>
-      <div class="filter-meta" aria-live="polite"><span data-deals-count>0</span> oferta(s)</div>
+      <div class="whitespace-nowrap pb-3 font-medium text-ink-muted md:col-span-2 lg:col-span-1" aria-live="polite">
+        <span class="mr-1 font-display text-lg font-bold text-accent" data-deals-count>0</span> oferta(s)
+      </div>
     </div>
   )}
 
-  <div class="api-status" data-deals-status aria-live="polite">
-    <span class="status-dot" aria-hidden="true"></span>
+  <div class="mb-5 inline-flex items-center gap-3 rounded-xl border border-line bg-api-bg px-4 py-3.5 text-ink-muted" data-deals-status aria-live="polite">
+    <span class="size-2.5 animate-pulse-dot rounded-full bg-accent shadow-focus" aria-hidden="true"></span>
     <span data-deals-status-text>Cargando ofertas...</span>
   </div>
-  <div class="deals-grid" data-deals-grid aria-busy="true" hidden></div>
+  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4" data-deals-grid aria-busy="true" hidden></div>
 
-  <div class="empty-state compact" data-deals-empty hidden>
+  <div class="empty-state" data-deals-empty hidden>
     <p class="empty-icon" aria-hidden="true">◎</p>
     <h3>No hay ofertas con estos filtros</h3>
     <p>Probá subir el precio máximo o cambiar el orden.</p>
   </div>
 
-  <div class="empty-state compact" data-deals-error hidden>
+  <div class="empty-state" data-deals-error hidden>
     <p class="empty-icon" aria-hidden="true">!</p>
     <h3>No pudimos cargar las ofertas</h3>
     <p data-deals-error-text>Hubo un problema al conectar con la API externa.</p>
-    <button class="btn small" type="button" data-deals-retry>Reintentar</button>
+    <button class="btn btn-sm" type="button" data-deals-retry>Reintentar</button>
   </div>
 </div>
 

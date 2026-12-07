@@ -34,44 +34,44 @@ if (!entry) throw new Error(`Publicación no encontrada: ${post.id}`);
 const { Content } = await render(entry);
 ---
 <PageLayout title={`${post.title} | GalaxyTrail`} description={post.excerpt} active="blog">
-  <article class="post-detail">
-    <p class="kicker"><a class="crumb" href="/blog/">Blog</a> / {post.tag}</p>
-    <h1>{post.title}</h1>
-    <div class="post-detail-meta">
+  <article class="mx-auto max-w-narrow px-5 pt-22 pb-8 md:px-8">
+    <p class="kicker mb-5"><a class="crumb" href="/blog/">Blog</a> / {post.tag}</p>
+    <h1 class="mb-5 font-display text-article leading-article tracking-tight text-balance text-ink">{post.title}</h1>
+    <div class="mb-10 flex flex-wrap items-center gap-4 border-b border-line pb-7">
       <span class="tag">{post.tag}</span>
-      <span class="post-date">{post.dateLabel}</span>
+      <span class="mt-0 text-date font-medium tracking-wide text-ink-soft">{post.dateLabel}</span>
       {game && <a class="game-link-pill" href={`/juegos/${game.id}/`}>Juego: {game.title}</a>}
     </div>
-    <div class="post-body reveal">
+    <div class="js:translate-y-6 js:opacity-0 js:transition-[opacity,transform] js:duration-500 js:revealed:translate-y-0 js:revealed:opacity-100 [&_p]:mb-5.5 [&_p]:text-body [&_p]:leading-post [&_p]:text-text-post" data-reveal>
       <Content />
     </div>
 
     {game && (
-      <aside class="related-game-inline reveal delay-1">
-        <img src={game.image} alt={game.title} loading="lazy" />
+      <aside class="js:translate-y-6 js:opacity-0 js:transition-[opacity,transform] js:duration-500 js:revealed:translate-y-0 js:revealed:opacity-100 js:revealed:delay-100 mt-10 grid grid-cols-1 items-center gap-7 rounded-card border border-related-border bg-related-bg p-5 sm:grid-cols-[280px_1fr]" data-reveal>
+        <img class="h-45 w-full rounded-xl bg-placeholder object-cover" src={game.image} alt={game.title} loading="lazy" />
         <div>
-          <p class="kicker">Relacionado</p>
-          <h2>{game.title}</h2>
-          <p>{game.description}</p>
-          <a class="btn small" href={`/juegos/${game.id}/`}>Ver juego</a>
+          <p class="kicker mb-0">Relacionado</p>
+          <h2 class="mt-1.5 mb-2.5 font-display text-2xl text-ink">{game.title}</h2>
+          <p class="mb-2 leading-body text-ink-muted">{game.description}</p>
+          <a class="btn btn-sm" href={`/juegos/${game.id}/`}>Ver juego</a>
         </div>
       </aside>
     )}
   </article>
 
-  <section class="related-section">
-    <div class="section-head">
-      <p class="kicker">Seguí leyendo</p>
-      <h2>Más publicaciones</h2>
+  <section class="mx-auto max-w-page px-5 pt-10 pb-22 md:px-8">
+    <div class="mb-8">
+      <p class="kicker mb-0">Seguí leyendo</p>
+      <h2 class="mt-2 font-display text-section text-ink">Más publicaciones</h2>
     </div>
     {related.length > 0 ? (
-      <div class="blog-grid related-grid">
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-stretch gap-7">
         {related.map((item) => <PostCard post={item} />)}
       </div>
     ) : (
-      <div class="empty-state compact">
+      <div class="empty-state px-6 py-10">
         <p>No hay publicaciones relacionadas por ahora.</p>
-        <a class="btn small" href="/blog/">Volver al blog</a>
+        <a class="btn btn-sm" href="/blog/">Volver al blog</a>
       </div>
     )}
   </section>

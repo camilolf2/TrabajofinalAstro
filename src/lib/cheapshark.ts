@@ -114,19 +114,19 @@ export function renderDealCards(deals: Deal[]): string {
       const steam = Number(deal.steamRatingPercent) || 0;
       const rating = score > 0 ? `Metacritic ${score}` : steam > 0 ? `Steam ${steam}%` : 'PC';
       const price = Number(deal.salePrice) === 0 ? 'Gratis' : `$${escapeHtml(deal.salePrice)}`;
-      const badge = savings > 0 ? `<span class="deal-badge">-${savings}%</span>` : '';
-      const old = savings > 0 ? `<span class="deal-old">$${escapeHtml(deal.normalPrice)}</span>` : '';
+      const badge = savings > 0 ? `<span class="absolute top-3.5 right-3.5 rounded-md bg-deal-badge px-2.5 py-1.5 font-display text-xs font-bold tracking-wide text-surface">-${savings}%</span>` : '';
+      const old = savings > 0 ? `<span class="text-sm text-deal-old line-through">$${escapeHtml(deal.normalPrice)}</span>` : '';
 
-      return `<article class="deal-card">
-  <a class="deal-media" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Ver oferta de ${title}">
-    <img src="${escapeHtml(deal.thumb)}" alt="${title}" loading="lazy" />
+      return `<article class="flex flex-col overflow-hidden rounded-card border border-line bg-surface shadow-soft transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.25 hover:border-border-hover hover:shadow-deal-lift">
+  <a class="group relative block aspect-video overflow-hidden bg-deal-media" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Ver oferta de ${title}">
+    <img class="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" src="${escapeHtml(deal.thumb)}" alt="${title}" loading="lazy" />
     ${badge}
   </a>
-  <div class="deal-body">
-    <p class="deal-rating">${rating}</p>
-    <h3 class="deal-title"><a href="${url}" target="_blank" rel="noopener noreferrer">${title}</a></h3>
-    <div class="deal-prices">
-      <span class="deal-price">${price}</span>
+  <div class="flex flex-1 flex-col gap-2.5 p-5">
+    <p class="font-display text-xs font-bold tracking-widest text-ink-soft uppercase">${rating}</p>
+    <h3 class="m-0 font-display text-base leading-snug"><a class="text-ink no-underline hover:text-accent" href="${url}" target="_blank" rel="noopener noreferrer">${title}</a></h3>
+    <div class="mt-auto flex items-baseline gap-2.5 pt-3">
+      <span class="font-display text-price font-bold text-success">${price}</span>
       ${old}
     </div>
   </div>

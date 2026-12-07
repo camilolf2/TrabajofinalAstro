@@ -12,20 +12,34 @@ const links = [
   { href: '/contacto/', label: 'Contacto', key: 'contacto' },
 ];
 ---
-<div class="topbar">
+<div class="flex items-center justify-end gap-4 border-b border-line bg-topbar px-5 py-2.5 text-meta font-medium tracking-wider text-ink-soft uppercase md:px-8">
   <span>Síguenos:</span>
-  <div class="social">
-    <a href="#" aria-label="Twitter"><img src="/images/twitter.svg" alt="Twitter" /></a>
-    <a href="#" aria-label="YouTube"><img src="/images/youtube.svg" alt="YouTube" /></a>
+  <div class="flex gap-2">
+    <a class="group grid size-8 place-items-center rounded-full bg-social no-underline transition-[background-color,transform] duration-base hover:-translate-y-0.5 hover:bg-accent" href="#" aria-label="Twitter">
+      <img class="block size-3.75 transition-[filter] duration-base group-hover:brightness-0 group-hover:invert" src="/images/twitter.svg" alt="Twitter" />
+    </a>
+    <a class="group grid size-8 place-items-center rounded-full bg-social no-underline transition-[background-color,transform] duration-base hover:-translate-y-0.5 hover:bg-accent" href="#" aria-label="YouTube">
+      <img class="block size-3.75 transition-[filter] duration-base group-hover:brightness-0 group-hover:invert" src="/images/youtube.svg" alt="YouTube" />
+    </a>
   </div>
 </div>
 
-<header class="navbar">
-  <div class="logo"><a href="/"><img src="/images/logo.png" alt="GalaxyTrail" /></a></div>
-  <nav id="nav">
+<header class="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-bg/92 px-5 py-4.5 backdrop-blur-md md:px-8">
+  <div class="flex shrink-0 items-center">
+    <a class="inline-flex items-center no-underline" href="/">
+      <img class="h-9 w-auto max-w-none" src="/images/logo.png" alt="GalaxyTrail" />
+    </a>
+  </div>
+
+  <nav id="nav" class="hidden flex-col items-stretch gap-1 border-b border-line bg-bg px-5 py-4 open:flex lg:flex lg:static lg:flex-row lg:items-center lg:gap-1.5 lg:border-0 lg:bg-transparent lg:p-0 max-lg:absolute max-lg:top-full max-lg:right-0 max-lg:left-0" aria-label="Principal">
     {links.map((link) => (
-      <a href={link.href} class:list={{ active: active === link.key }} aria-current={active === link.key ? 'page' : undefined}>{link.label}</a>
+      <a
+        href={link.href}
+        aria-current={active === link.key ? 'page' : undefined}
+        class="relative isolate rounded-lg px-3.5 py-2.5 font-display text-nav font-semibold tracking-wider text-text-nav uppercase no-underline transition-[color,transform,background-color] duration-300 hover:-translate-y-0.5 hover:text-accent focus-visible:text-accent before:absolute before:inset-0 before:-z-10 before:scale-[.92] before:rounded-lg before:bg-accent-soft before:opacity-0 before:transition-[transform,opacity] before:duration-base before:content-[''] hover:before:scale-100 hover:before:opacity-100 focus-visible:before:scale-100 focus-visible:before:opacity-100 after:absolute after:right-3.5 after:bottom-1.5 after:left-3.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-sm after:bg-linear-to-r after:from-accent after:to-accent-light after:transition-transform after:duration-300 after:content-[''] hover:after:scale-x-100 focus-visible:after:scale-x-100 aria-[current=page]:text-accent aria-[current=page]:before:scale-100 aria-[current=page]:before:bg-accent-pill aria-[current=page]:before:opacity-100 aria-[current=page]:after:scale-x-100 max-lg:py-3.5 max-lg:px-2"
+      >{link.label}</a>
     ))}
   </nav>
-  <button class="menu-btn" id="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="Abrir menú">☰</button>
+
+  <button id="menu-btn" class="inline-flex cursor-pointer items-center justify-center rounded-lg border border-line bg-transparent px-2.5 py-2 text-2xl leading-none text-ink transition-colors duration-200 hover:border-accent-border hover:bg-accent-soft lg:hidden" aria-controls="nav" aria-expanded="false" aria-label="Abrir menú">☰</button>
 </header>

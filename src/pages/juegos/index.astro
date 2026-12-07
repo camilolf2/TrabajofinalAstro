@@ -16,45 +16,45 @@ const statuses = [...new Set(games.map((g) => g.status))];
     lead="Explorá nuestros títulos, filtrá por género o estado y entrá al detalle de cada proyecto."
   />
 
-  <section class="catalog-wrap">
+  <section class="mx-auto max-w-page px-5 pt-10 pb-24 md:px-8">
     {games.length === 0 ? (
-      <div class="empty-state">
+      <div class="empty-state px-8 py-14">
         <p class="empty-icon" aria-hidden="true">◎</p>
         <h2>Todavía no hay juegos publicados</h2>
         <p>Cuando anunciemos nuevos títulos, van a aparecer en esta página.</p>
-        <a class="btn small" href="/blog/">Ir al blog</a>
+        <a class="btn btn-sm" href="/blog/">Ir al blog</a>
       </div>
     ) : (
       <>
-        <div class="filters" aria-label="Filtros de juegos">
-          <label class="filter-field">
-            <span>Género</span>
-            <select id="game-genre">
+        <div class="mb-8 grid grid-cols-1 items-end gap-5 rounded-card border border-line bg-surface p-6 shadow-soft md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]" aria-label="Filtros de juegos">
+          <label class="flex flex-col gap-2">
+            <span class="font-display text-label font-bold tracking-wider text-text-label uppercase">Género</span>
+            <select class="input-base" id="game-genre">
               <option value="all">Todos</option>
               {genres.map((genre) => <option value={genre}>{genre}</option>)}
             </select>
           </label>
-          <label class="filter-field">
-            <span>Estado</span>
-            <select id="game-status">
+          <label class="flex flex-col gap-2">
+            <span class="font-display text-label font-bold tracking-wider text-text-label uppercase">Estado</span>
+            <select class="input-base" id="game-status">
               <option value="all">Todos</option>
               {statuses.map((status) => <option value={status}>{status}</option>)}
             </select>
           </label>
-          <div class="filter-meta" aria-live="polite">
-            <span id="game-count">{games.length}</span> resultado(s)
+          <div class="whitespace-nowrap pb-3 font-medium text-ink-muted" aria-live="polite">
+            <span id="game-count" class="mr-1 font-display text-lg font-bold text-accent">{games.length}</span> resultado(s)
           </div>
         </div>
 
-        <div class="games catalog-grid" id="games-grid">
+        <div class="grid grid-cols-1 items-stretch gap-8 md:grid-cols-2 lg:grid-cols-3" id="games-grid">
           {games.map((game) => <GameCard game={game} />)}
         </div>
 
-        <div id="games-empty" class="empty-state" hidden>
+        <div id="games-empty" class="empty-state mt-6 px-8 py-14" hidden>
           <p class="empty-icon" aria-hidden="true">◎</p>
           <h2>No encontramos juegos con ese filtro</h2>
           <p>Probá con otro género o estado.</p>
-          <button id="games-clear" class="btn small" type="button">Limpiar filtros</button>
+          <button id="games-clear" class="btn btn-sm" type="button">Limpiar filtros</button>
         </div>
       </>
     )}
@@ -68,7 +68,7 @@ const statuses = [...new Set(games.map((g) => g.status))];
       const empty = document.getElementById('games-empty');
       const count = document.getElementById('game-count');
       const clear = document.getElementById('games-clear');
-      const cards = Array.from(grid?.querySelectorAll<HTMLElement>('.game-card') ?? []);
+      const cards = Array.from(grid?.querySelectorAll<HTMLElement>('[data-card]') ?? []);
 
       function apply() {
         const g = genre?.value || 'all';

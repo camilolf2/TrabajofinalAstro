@@ -8,17 +8,23 @@ interface Props {
 
 const { post, game } = Astro.props;
 ---
-<article class="post-card reveal" data-tag={post.tag} data-game={post.gameId ?? ''}>
+<article
+  class="flex flex-col items-start rounded-card border border-line bg-surface p-7 shadow-soft transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-border-hover hover:shadow-lift js:translate-y-6 js:opacity-0 js:transition-[opacity,transform,box-shadow,border-color] js:duration-500 js:revealed:translate-y-0 js:revealed:opacity-100"
+  data-card
+  data-tag={post.tag}
+  data-game={post.gameId ?? ''}
+  data-reveal
+>
   {game ? (
-    <div class="card-badges">
+    <div class="mb-4 flex flex-wrap items-center gap-2.5">
       <span class="tag">{post.tag}</span>
       <a class="game-link-pill" href={`/juegos/${game.id}/`}>{game.title}</a>
     </div>
   ) : (
-    <span class="tag">{post.tag}</span>
+    <span class="tag mb-4">{post.tag}</span>
   )}
-  <p class="post-date">{post.dateLabel}</p>
-  <h3>{post.title}</h3>
-  <p>{post.excerpt}</p>
+  <p class="mt-0 text-date font-medium tracking-wide text-ink-soft">{post.dateLabel}</p>
+  <h3 class="my-2.5 mb-3 font-display text-card-body leading-snug tracking-tight text-ink">{post.title}</h3>
+  <p class="text-body-sm leading-loose text-ink-muted">{post.excerpt}</p>
   <a href={`/blog/${post.id}/`} class="post-link">Leer más →</a>
 </article>

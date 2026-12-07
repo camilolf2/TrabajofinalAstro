@@ -12,51 +12,55 @@ const latestPosts = (await getCollection('posts')).sort(byDateDesc).slice(0, 3).
 ---
 
 <PageLayout title="GalaxyTrail - Estudio Indie">
-  <section class="hero">
-    <p class="kicker">GalaxyTrail · Estudio Indie</p>
-    <h1>Te traemos lo mejor en juegos de estilo retro</h1>
-    <p class="hero-lead">Desarrolladores independientes de videojuegos que combinan acción, plataformas y personalidad pixelada.</p>
-    <div class="hero-actions">
-      <a href="/juegos/" class="btn">Explorar juegos</a>
-      <a href="/blog/" class="btn btn-ghost">Ver novedades</a>
+  <section class="page-band relative overflow-hidden border-b border-line px-5 pt-22 pb-19 text-center md:px-8 md:pt-34 md:pb-30">
+    <div class="starfield pointer-events-none absolute inset-0 animate-twinkle opacity-70" aria-hidden="true"></div>
+    <div class="absolute top-8 left-1/2 h-px w-[min(720px,calc(100%-3rem))] -translate-x-1/2 bg-linear-to-r from-transparent via-accent-line to-transparent" aria-hidden="true"></div>
+    <div class="relative z-10">
+      <p class="kicker mb-7 justify-center">GalaxyTrail · Estudio Indie</p>
+      <h1 class="mx-auto mb-7 max-w-hero-title font-display text-hero text-balance text-ink">Te traemos lo mejor en juegos de estilo retro</h1>
+      <p class="mx-auto mb-9 max-w-lead text-lead leading-lead text-ink-muted">Desarrolladores independientes de videojuegos que combinan acción, plataformas y personalidad pixelada.</p>
+      <div class="mt-2 flex flex-wrap items-center justify-center gap-4">
+        <a href="/juegos/" class="btn">Explorar juegos</a>
+        <a href="/blog/" class="btn btn-ghost">Ver novedades</a>
+      </div>
     </div>
   </section>
 
-  <section class="home-section reveal">
-    <div class="section-head section-head-row">
+  <section class="mx-auto max-w-page px-5 pt-22 pb-22 md:px-8 js:translate-y-6 js:opacity-0 js:transition-[opacity,transform] js:duration-500 js:revealed:translate-y-0 js:revealed:opacity-100" data-reveal>
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-6">
       <div>
-        <p class="kicker">Catálogo</p>
-        <h2>Juegos destacados</h2>
+        <p class="kicker mb-0">Catálogo</p>
+        <h2 class="mt-2 font-display text-section text-ink">Juegos destacados</h2>
       </div>
       <a class="post-link" href="/juegos/">Ver todos →</a>
     </div>
-    <div class="home-cards">
+    <div class="grid grid-cols-1 items-stretch gap-8 md:grid-cols-2 lg:grid-cols-3">
       {featuredGames.map((game) => <GameCard game={game} variant="compact" />)}
     </div>
   </section>
 
-  <section class="home-section reveal">
-    <div class="section-head section-head-row">
+  <section class="mx-auto max-w-page px-5 pt-4 pb-22 md:px-8 js:translate-y-6 js:opacity-0 js:transition-[opacity,transform] js:duration-500 js:revealed:translate-y-0 js:revealed:opacity-100" data-reveal>
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-6">
       <div>
-        <p class="kicker">Blog</p>
-        <h2>Últimas novedades</h2>
+        <p class="kicker mb-0">Blog</p>
+        <h2 class="mt-2 font-display text-section text-ink">Últimas novedades</h2>
       </div>
       <a class="post-link" href="/blog/">Ir al blog →</a>
     </div>
-    <div class="blog-grid">
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-stretch gap-7">
       {latestPosts.map((post) => <PostCard post={post} />)}
     </div>
   </section>
 
-  <section class="home-section reveal" id="ofertas">
-    <div class="section-head section-head-row">
+  <section class="mx-auto max-w-page px-5 pt-4 pb-22 md:px-8 js:translate-y-6 js:opacity-0 js:transition-[opacity,transform] js:duration-500 js:revealed:translate-y-0 js:revealed:opacity-100" id="ofertas" data-reveal>
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-6">
       <div>
-        <p class="kicker">Datos en vivo · API externa</p>
-        <h2>Ofertas de juegos en PC</h2>
+        <p class="kicker mb-0">Datos en vivo · API externa</p>
+        <h2 class="mt-2 font-display text-section text-ink">Ofertas de juegos en PC</h2>
       </div>
       <a class="post-link" href="/ofertas/">Ver todas las ofertas →</a>
     </div>
     <DealsPanel pageSize={4} />
-    <p class="api-source mt-5">Fuente: CheapShark API</p>
+    <p class="mt-5 text-api-source font-medium text-ink-soft">Fuente: CheapShark API</p>
   </section>
 </PageLayout>

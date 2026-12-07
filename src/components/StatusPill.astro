@@ -5,4 +5,7 @@ interface Props {
 
 const { status } = Astro.props;
 ---
-<span class:list={['status-pill', status === 'Disponible' ? 'is-live' : 'is-dev']}>{status}</span>
+<span class:list={[
+  'inline-block rounded px-2.5 py-1.5 font-display text-badge font-bold tracking-widest uppercase',
+  status === 'Disponible' ? 'bg-live-bg text-live' : 'bg-pending-bg text-pending',
+]}>{status}</span>

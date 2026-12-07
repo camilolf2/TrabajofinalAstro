@@ -26,82 +26,94 @@ export async function getStaticPaths() {
 const { game, relatedGames, relatedPosts } = Astro.props;
 ---
 <PageLayout title={`${game.title} | GalaxyTrail`} description={game.description} active="games">
-  <section class="detail-hero">
-    <p class="kicker"><a class="crumb" href="/juegos/">Juegos</a> / {game.genre}</p>
-    <h1>{game.title}</h1>
-    <p class="hero-lead">{game.longDescription}</p>
-    <div class="detail-actions">
+  <section class="page-band border-b border-line px-5 pt-22 pb-12 text-center md:px-8 md:pb-12">
+    <p class="kicker mb-5 justify-center"><a class="crumb" href="/juegos/">Juegos</a> / {game.genre}</p>
+    <h1 class="mb-4 font-display text-detail text-ink">{game.title}</h1>
+    <p class="mx-auto max-w-hero-detail text-lead leading-lead text-ink-muted">{game.longDescription}</p>
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-4">
       <StatusPill status={game.status} />
-      <span class="detail-year">{game.releaseYear}</span>
+      <span class="font-display font-semibold tracking-wider text-ink-muted">{game.releaseYear}</span>
     </div>
   </section>
 
-  <section class="detail-layout">
-    <div class="detail-media reveal">
-      <div class={bannerClass(game.theme)}>
-        <img src={game.image} alt={game.title} />
+  <section class="mx-auto grid max-w-page grid-cols-1 items-start gap-10 px-5 pt-14 pb-8 md:px-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+    <div class="js:translate-y-6 js:opacity-0 js:transition-[opacity,transform] js:duration-500 js:revealed:translate-y-0 js:revealed:opacity-100 overflow-hidden rounded-card border border-line shadow-media" data-reveal>
+      <div class={`${bannerClass(game.theme)} leading-none`}>
+        <img class="block h-auto w-full" src={game.image} alt={game.title} />
       </div>
     </div>
 
-    <div class="detail-panel reveal delay-1">
-      <p class="quote">"{game.tagline}"</p>
-      <h2>Ficha del juego</h2>
-      <dl class="detail-meta">
-        <div><dt>Género</dt><dd>{game.genre}</dd></div>
-        <div><dt>Estado</dt><dd>{game.status}</dd></div>
-        <div><dt>Lanzamiento</dt><dd>{game.releaseYear}</dd></div>
-        <div><dt>Plataformas</dt><dd>{game.platforms.join(', ')}</dd></div>
+    <div class="js:translate-y-6 js:opacity-0 js:transition-[opacity,transform] js:duration-500 js:revealed:translate-y-0 js:revealed:opacity-100 js:revealed:delay-100 rounded-card border border-line bg-surface p-8 shadow-card" data-reveal>
+      <p class="mb-5 border-l-3 border-quote-border pl-4 text-base italic leading-relaxed text-text-quote">"{game.tagline}"</p>
+      <h2 class="mb-5 font-display text-2xl text-ink">Ficha del juego</h2>
+      <dl class="grid gap-0">
+        <div class="grid grid-cols-[120px_1fr] gap-4 border-b border-line-light py-3.5 last:border-b-0">
+          <dt class="font-display text-meta font-bold tracking-wider text-ink-soft uppercase">Género</dt>
+          <dd class="m-0 leading-body text-ink-muted">{game.genre}</dd>
+        </div>
+        <div class="grid grid-cols-[120px_1fr] gap-4 border-b border-line-light py-3.5 last:border-b-0">
+          <dt class="font-display text-meta font-bold tracking-wider text-ink-soft uppercase">Estado</dt>
+          <dd class="m-0 leading-body text-ink-muted">{game.status}</dd>
+        </div>
+        <div class="grid grid-cols-[120px_1fr] gap-4 border-b border-line-light py-3.5 last:border-b-0">
+          <dt class="font-display text-meta font-bold tracking-wider text-ink-soft uppercase">Lanzamiento</dt>
+          <dd class="m-0 leading-body text-ink-muted">{game.releaseYear}</dd>
+        </div>
+        <div class="grid grid-cols-[120px_1fr] gap-4 border-b border-line-light py-3.5 last:border-b-0">
+          <dt class="font-display text-meta font-bold tracking-wider text-ink-soft uppercase">Plataformas</dt>
+          <dd class="m-0 leading-body text-ink-muted">{game.platforms.join(', ')}</dd>
+        </div>
       </dl>
 
-      <h3>Características</h3>
-      <ul class="feature-list">
-        {game.features.map((feature) => <li>{feature}</li>)}
+      <h3 class="mt-7 mb-4 font-display text-base tracking-wider text-ink uppercase">Características</h3>
+      <ul class="mb-2 flex flex-col gap-2.5">
+        {game.features.map((feature) => <li class="relative pl-4.5 leading-body text-ink-muted before:absolute before:left-0 before:text-sm before:text-accent before:content-['▹']">{feature}</li>)}
       </ul>
-      <a class="btn small" href="/juegos/">Volver al catálogo</a>
+      <a class="btn btn-sm" href="/juegos/">Volver al catálogo</a>
     </div>
   </section>
 
-  <section class="related-section">
-    <div class="section-head">
-      <p class="kicker">Más del universo {game.title}</p>
-      <h2>Noticias relacionadas</h2>
+  <section class="mx-auto max-w-page px-5 pt-10 pb-4 md:px-8">
+    <div class="mb-8">
+      <p class="kicker mb-0">Más del universo {game.title}</p>
+      <h2 class="mt-2 font-display text-section text-ink">Noticias relacionadas</h2>
     </div>
     {relatedPosts.length > 0 ? (
-      <div class="blog-grid related-grid">
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-stretch gap-7">
         {relatedPosts.map((post) => <PostCard post={post} />)}
       </div>
     ) : (
-      <div class="empty-state compact">
+      <div class="empty-state px-6 py-10">
         <p class="empty-icon" aria-hidden="true">◎</p>
         <h3>Todavía no hay noticias para este juego</h3>
         <p>Cuando publiquemos novedades sobre {game.title}, van a aparecer acá.</p>
-        <a class="btn small" href="/blog/">Ir al blog</a>
+        <a class="btn btn-sm" href="/blog/">Ir al blog</a>
       </div>
     )}
   </section>
 
-  <section class="related-section">
-    <div class="section-head">
-      <p class="kicker">También te puede gustar</p>
-      <h2>Juegos relacionados</h2>
+  <section class="mx-auto max-w-page px-5 pt-10 pb-22 md:px-8">
+    <div class="mb-8">
+      <p class="kicker mb-0">También te puede gustar</p>
+      <h2 class="mt-2 font-display text-section text-ink">Juegos relacionados</h2>
     </div>
     {relatedGames.length > 0 ? (
-      <div class="related-games">
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         {relatedGames.map((item) => (
-          <a class="related-game-card reveal" href={`/juegos/${item.id}/`}>
-            <img src={item.image} alt={item.title} loading="lazy" />
-            <div class="related-game-body">
+          <a class="group grid overflow-hidden rounded-card border border-line bg-surface no-underline shadow-soft transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-border-hover hover:shadow-lift grid-cols-1 sm:grid-cols-[220px_1fr]" href={`/juegos/${item.id}/`}>
+            <img class="h-full min-h-40 w-full bg-placeholder object-cover max-sm:h-50" src={item.image} alt={item.title} loading="lazy" />
+            <div class="flex flex-col items-start justify-center gap-2 p-6">
               <span class="tag">{item.genre}</span>
-              <h3>{item.title}</h3>
-              <p>{item.tagline}</p>
+              <h3 class="font-display text-xl leading-snug text-ink">{item.title}</h3>
+              <p class="text-body-sm leading-body text-ink-muted">{item.tagline}</p>
             </div>
           </a>
         ))}
       </div>
     ) : (
-      <div class="empty-state compact">
+      <div class="empty-state px-6 py-10">
         <p>No hay otros juegos relacionados por ahora.</p>
-        <a class="btn small" href="/juegos/">Ver catálogo completo</a>
+        <a class="btn btn-sm" href="/juegos/">Ver catálogo completo</a>
       </div>
     )}
   </section>

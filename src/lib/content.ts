@@ -29,5 +29,5 @@ export type GameView = ReturnType<typeof toGameCard>;
 export type PostView = ReturnType<typeof toPostCard>;
 
 export function bannerClass(theme: GameView['theme']): string {
-  return `banner banner-${theme === 'aqua' ? '1' : theme === 'violet' ? '2' : '3'}`;
+  return theme === 'aqua' ? 'bg-banner-aqua' : theme === 'violet' ? 'bg-banner-violet' : 'bg-banner-sunset text-banner-sunset-text';
 }

@@ -7,8 +7,8 @@ interface Props {
 
 const { kicker, title, lead } = Astro.props;
 ---
-<section class="page-hero">
-  <p class="kicker">{kicker}</p>
-  <h1>{title}</h1>
-  {lead && <p class="hero-lead">{lead}</p>}
+<section class="page-band border-b border-line px-5 pt-18 pb-12 text-center md:px-8 md:pt-22 md:pb-14">
+  <p class="kicker mb-5 justify-center">{kicker}</p>
+  <h1 class="mb-4 font-display text-page leading-page text-ink">{title}</h1>
+  {lead && <p class="mx-auto max-w-lead text-lead leading-lead text-ink-muted">{lead}</p>}
 </section>

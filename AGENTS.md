@@ -58,7 +58,7 @@ ProyectoAstro/
 - `.reveal` se vuelve a revisar en cada navegación (`astro:page-load`).
 
 ## Convenciones
-- HTML en español (`lang="es"` en `BaseLayout.astro`), CSS vanilla, JS vanilla dentro de `<script>` de Astro.
+- HTML en español (`lang="es"` en `BaseLayout.astro`). Estilos con Tailwind v4: utilidades en las plantillas; `src/styles/global.css` solo define tokens en `@theme`, variantes propias (`js:`, `revealed:`, `open:`) y `@utility` compartidas (`btn`, `kicker`, `tag`, `input-base`, `empty-state`, etc.). No usar CSS inline ni clases tradicionales nuevas. JS vanilla dentro de `<script>` de Astro.
 - Imágenes nuevas van en `public/images/`.
 - Para ver la web: `npm run dev` (http://localhost:4321). Para producción: `npm run build` y `npm run preview`. Ya no se abre `index.html` con `file://` porque las rutas `/images` requieren servidor HTTP.
 

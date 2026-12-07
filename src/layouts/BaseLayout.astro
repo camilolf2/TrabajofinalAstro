@@ -11,7 +11,7 @@ const { title, description = 'GalaxyTrail, estudio independiente de videojuegos 
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,7 +25,7 @@ const { title, description = 'GalaxyTrail, estudio independiente de videojuegos 
       document.documentElement.classList.add('js');
     </script>
   </head>
-  <body>
+  <body class="bg-bg font-body leading-body text-ink antialiased">
     <slot />
 
     <script>
@@ -34,18 +34,17 @@ const { title, description = 'GalaxyTrail, estudio independiente de videojuegos 
       // reemplaza el DOM sin recargar el documento.
       function checkReveal() {
         const entrar = window.innerHeight * 0.9;
-        document.querySelectorAll<HTMLElement>('.reveal').forEach((el) => {
+        document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
           const top = el.getBoundingClientRect().top;
-          if (top < entrar) el.classList.add('visible');
-          else if (top >= window.innerHeight) el.classList.remove('visible');
+          if (top < entrar) el.dataset.revealed = '';
+          else if (top >= window.innerHeight) delete el.dataset.revealed;
         });
       }
 
       window.addEventListener('scroll', checkReveal, { passive: true });
       window.addEventListener('resize', checkReveal);
 
-      // ClientRouter reemplaza los atributos de <html> y pierde la clase "js"
-      // que activa las reglas del .reveal; se restaura antes de pintar.
+      // ClientRouter reemplaza los atributos de <html>; se restaura la clase js.
       document.addEventListener('astro:after-swap', () => {
         document.documentElement.classList.add('js');
       });
@@ -55,7 +54,7 @@ const { title, description = 'GalaxyTrail, estudio independiente de videojuegos 
         const menuBtn = document.getElementById('menu-btn');
 
         menuBtn?.addEventListener('click', () => {
-          const abierto = nav?.classList.toggle('active') ?? false;
+          const abierto = nav?.toggleAttribute('data-open') ?? false;
           menuBtn.setAttribute('aria-expanded', String(abierto));
         });
 

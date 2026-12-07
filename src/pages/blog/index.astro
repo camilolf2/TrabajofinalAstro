@@ -21,53 +21,53 @@ const gameOf = (gameId?: string) => (gameId ? gameMap[gameId] ?? null : null);
     lead="Actualizaciones, diarios de desarrollo y noticias conectadas con nuestros juegos."
   />
 
-  <section class="blog-page">
+  <section class="mx-auto max-w-blog px-5 pt-10 pb-24 md:px-8">
     {!featured ? (
-      <div class="empty-state">
+      <div class="empty-state px-8 py-14">
         <p class="empty-icon" aria-hidden="true">◎</p>
         <h2>Todavía no hay publicaciones</h2>
         <p>Pronto vamos a compartir novedades, diarios de desarrollo y noticias del estudio.</p>
-        <a class="btn small" href="/juegos/">Explorar juegos</a>
+        <a class="btn btn-sm" href="/juegos/">Explorar juegos</a>
       </div>
     ) : (
       <>
-        <article class="post-featured reveal">
-          <div class="card-badges">
+        <article class="mb-10 rounded-card border border-line border-t-4 border-t-accent bg-surface p-8 shadow-featured transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-featured-lift md:p-10">
+          <div class="mb-4 flex flex-wrap items-center gap-2.5">
             <span class="tag">{featured.tag}</span>
             {gameOf(featured.gameId) && <a class="game-link-pill" href={`/juegos/${featured.gameId}/`}>{gameOf(featured.gameId)?.title}</a>}
           </div>
-          <p class="post-date">{featured.dateLabel}</p>
-          <h2>{featured.title}</h2>
-          <p>{featured.excerpt}</p>
-          <a href={`/blog/${featured.id}/`} class="btn small">Leer más</a>
+          <p class="mt-0 text-date font-medium tracking-wide text-ink-soft">{featured.dateLabel}</p>
+          <h2 class="mx-0 my-2.5 mb-3.5 max-w-prose font-display text-featured leading-featured tracking-tight text-ink">{featured.title}</h2>
+          <p class="max-w-prose text-body text-ink-muted">{featured.excerpt}</p>
+          <a href={`/blog/${featured.id}/`} class="btn btn-sm">Leer más</a>
         </article>
 
-        <div class="filters blog-filters" aria-label="Filtros del blog">
-          <label class="filter-field">
-            <span>Etiqueta</span>
-            <select id="post-tag">
+        <div class="mb-8 grid grid-cols-1 items-end gap-5 rounded-card border border-line bg-surface p-6 shadow-soft md:grid-cols-3" aria-label="Filtros del blog">
+          <label class="flex flex-col gap-2">
+            <span class="font-display text-label font-bold tracking-wider text-text-label uppercase">Etiqueta</span>
+            <select class="input-base" id="post-tag">
               {tags.map((tag) => <option value={tag}>{tag}</option>)}
             </select>
           </label>
-          <label class="filter-field">
-            <span>Juego</span>
-            <select id="post-game">
+          <label class="flex flex-col gap-2">
+            <span class="font-display text-label font-bold tracking-wider text-text-label uppercase">Juego</span>
+            <select class="input-base" id="post-game">
               <option value="all">Todos</option>
               {gameOptions.map((g) => <option value={g.id}>{g.title}</option>)}
             </select>
           </label>
-          <div class="filter-meta" aria-live="polite"><span id="post-count">{rest.length}</span> resultado(s)</div>
+          <div class="whitespace-nowrap pb-3 font-medium text-ink-muted" aria-live="polite"><span id="post-count" class="mr-1 font-display text-lg font-bold text-accent">{rest.length}</span> resultado(s)</div>
         </div>
 
-        <div class="blog-grid" id="posts-grid">
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-stretch gap-7" id="posts-grid">
           {rest.map((post) => <PostCard post={post} game={gameOf(post.gameId)} />)}
         </div>
 
-        <div id="posts-empty" class="empty-state" hidden>
+        <div id="posts-empty" class="empty-state mt-6 px-8 py-14" hidden>
           <p class="empty-icon" aria-hidden="true">◎</p>
           <h2>No hay publicaciones para ese filtro</h2>
           <p>Probá con otra etiqueta u otro juego.</p>
-          <button id="posts-clear" class="btn small" type="button">Limpiar filtros</button>
+          <button id="posts-clear" class="btn btn-sm" type="button">Limpiar filtros</button>
         </div>
       </>
     )}
@@ -81,7 +81,7 @@ const gameOf = (gameId?: string) => (gameId ? gameMap[gameId] ?? null : null);
       const empty = document.getElementById('posts-empty');
       const count = document.getElementById('post-count');
       const clear = document.getElementById('posts-clear');
-      const cards = Array.from(grid?.querySelectorAll<HTMLElement>('.post-card') ?? []);
+      const cards = Array.from(grid?.querySelectorAll<HTMLElement>('[data-card]') ?? []);
 
       function apply() {
         const t = tag?.value || 'Todos';

@@ -2,36 +2,36 @@
 import PageLayout from '../../layouts/PageLayout.astro';
 ---
 <PageLayout title="Contacto | GalaxyTrail" description="Escribile al equipo de GalaxyTrail." active="contacto">
-  <div class="contact-page">
-    <h1>Contáctanos</h1>
-    <p class="contact-sub">¡Nos encantaría saber de ti! Completá el formulario y te respondemos a la brevedad.</p>
-    <p class="press">Gerente de Relaciones Públicas y Medios: press@galaxytrail.example.com</p>
+  <div class="mx-auto max-w-contact px-5 pt-22 pb-24 text-center md:px-8">
+    <h1 class="mb-4 font-display text-title leading-title tracking-tight text-ink">Contáctanos</h1>
+    <p class="mx-auto mb-2.5 max-w-sub text-lead text-ink-muted">¡Nos encantaría saber de ti! Completá el formulario y te respondemos a la brevedad.</p>
+    <p class="mt-2 text-body-sm leading-press text-ink-soft">Gerente de Relaciones Públicas y Medios: press@galaxytrail.example.com</p>
 
-    <form id="contactForm" class="form">
-      <div class="row">
-        <div class="field">
-          <label for="firstName">Nombre *</label>
-          <input type="text" id="firstName" name="firstName" required />
+    <form id="contactForm" class="mx-auto mt-10 flex max-w-form flex-col gap-4.5 text-left">
+      <div class="grid grid-cols-1 gap-4.5 sm:grid-cols-2">
+        <div class="flex flex-col gap-1.5">
+          <label class="text-label font-semibold tracking-wide text-text-form" for="firstName">Nombre *</label>
+          <input class="input-base" type="text" id="firstName" name="firstName" required />
         </div>
-        <div class="field">
-          <label for="lastName">Apellido *</label>
-          <input type="text" id="lastName" name="lastName" required />
+        <div class="flex flex-col gap-1.5">
+          <label class="text-label font-semibold tracking-wide text-text-form" for="lastName">Apellido *</label>
+          <input class="input-base" type="text" id="lastName" name="lastName" required />
         </div>
       </div>
-      <div class="field">
-        <label for="company">Empresa</label>
-        <input type="text" id="company" name="company" />
+      <div class="flex flex-col gap-1.5">
+        <label class="text-label font-semibold tracking-wide text-text-form" for="company">Empresa</label>
+        <input class="input-base" type="text" id="company" name="company" />
       </div>
-      <div class="field">
-        <label for="phone">Teléfono</label>
-        <input type="tel" id="phone" name="phone" />
+      <div class="flex flex-col gap-1.5">
+        <label class="text-label font-semibold tracking-wide text-text-form" for="phone">Teléfono</label>
+        <input class="input-base" type="tel" id="phone" name="phone" />
       </div>
-      <div class="field">
-        <label for="message">Mensaje *</label>
-        <textarea id="message" name="message" rows="4" required></textarea>
+      <div class="flex flex-col gap-1.5">
+        <label class="text-label font-semibold tracking-wide text-text-form" for="message">Mensaje *</label>
+        <textarea class="input-base min-h-35 resize-y" id="message" name="message" rows="4" required></textarea>
       </div>
-      <button type="submit" class="btn small">Enviar mensaje</button>
-      <p class="form-ok" hidden>✓ ¡Gracias! Tu mensaje fue enviado (demo, sin backend).</p>
+      <button type="submit" class="btn btn-sm">Enviar mensaje</button>
+      <p class="form-ok rounded-lg border border-success-border bg-success-bg px-4 py-3.5 font-medium text-success" hidden>✓ ¡Gracias! Tu mensaje fue enviado (demo, sin backend).</p>
     </form>
   </div>
 
