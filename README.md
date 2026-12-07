@@ -36,6 +36,17 @@ cd <tu-repositorio>
 npm install
 ```
 
+## Modo de uso
+
+Desde la carpeta del proyecto, ejecuta:
+
+```bash
+npm install
+npm run dev
+```
+
+Luego abre `http://localhost:4321` en el navegador. Para revisar la versión de producción, usa `npm run build` seguido de `npm run preview`.
+
 ## Comandos
 
 | Comando | Descripción |
