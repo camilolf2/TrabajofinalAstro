@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import GameCard from '../components/GameCard.astro';
+import PostCard from '../components/PostCard.astro';
+import DealsPanel from '../components/DealsPanel.astro';
+import { byDateDesc, toGameCard, toPostCard } from '../lib/content';
+
+const games = (await getCollection('games')).map(toGameCard);
+const featuredGames = games.slice(0, 3);
+const latestPosts = (await getCollection('posts')).sort(byDateDesc).slice(0, 3).map(toPostCard);
+---
+
+<PageLayout title="GalaxyTrail - Estudio Indie">
+  <section class="hero">
+    <p class="kicker">GalaxyTrail · Estudio Indie</p>
+    <h1>Te traemos lo mejor en juegos de estilo retro</h1>
+    <p class="hero-lead">Desarrolladores independientes de videojuegos que combinan acción, plataformas y personalidad pixelada.</p>
+    <div class="hero-actions">
+      <a href="/juegos/" class="btn">Explorar juegos</a>
+      <a href="/blog/" class="btn btn-ghost">Ver novedades</a>
+    </div>
+  </section>
+
+  <section class="home-section reveal">
+    <div class="section-head section-head-row">
+      <div>
+        <p class="kicker">Catálogo</p>
+        <h2>Juegos destacados</h2>
+      </div>
+      <a class="post-link" href="/juegos/">Ver todos →</a>
+    </div>
+    <div class="home-cards">
+      {featuredGames.map((game) => <GameCard game={game} variant="compact" />)}
+    </div>
+  </section>
+
+  <section class="home-section reveal">
+    <div class="section-head section-head-row">
+      <div>
+        <p class="kicker">Blog</p>
+        <h2>Últimas novedades</h2>
+      </div>
+      <a class="post-link" href="/blog/">Ir al blog →</a>
+    </div>
+    <div class="blog-grid">
+      {latestPosts.map((post) => <PostCard post={post} />)}
+    </div>
+  </section>
+
+  <section class="home-section reveal" id="ofertas">
+    <div class="section-head section-head-row">
+      <div>
+        <p class="kicker">Datos en vivo · API externa</p>
+        <h2>Ofertas de juegos en PC</h2>
+      </div>
+      <a class="post-link" href="/ofertas/">Ver todas las ofertas →</a>
+    </div>
+    <DealsPanel pageSize={4} />
+    <p class="api-source mt-5">Fuente: CheapShark API</p>
+  </section>
+</PageLayout>

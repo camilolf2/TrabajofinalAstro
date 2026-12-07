@@ -1,0 +1,78 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { byDateDesc, refId, toGameCard, toPostCard } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const [games, posts] = await Promise.all([getCollection('games'), getCollection('posts')]);
+  const gameById = new Map(games.map((g) => [g.id, g]));
+
+  return posts.map((entry) => {
+    const gameId = refId(entry.data.game);
+    const game = gameId ? gameById.get(gameId) : undefined;
+    const related = posts
+      .filter((p) => p.id !== entry.id && (p.data.tag === entry.data.tag || (gameId !== undefined && refId(p.data.game) === gameId)))
+      .sort(byDateDesc)
+      .slice(0, 2)
+      .map(toPostCard);
+
+    return {
+      params: { slug: entry.id },
+      props: {
+        post: toPostCard(entry),
+        game: game ? toGameCard(game) : null,
+        related,
+      },
+    };
+  });
+}
+
+const { post, game, related } = Astro.props;
+const entry = await getEntry('posts', post.id);
+if (!entry) throw new Error(`Publicación no encontrada: ${post.id}`);
+const { Content } = await render(entry);
+---
+<PageLayout title={`${post.title} | GalaxyTrail`} description={post.excerpt} active="blog">
+  <article class="post-detail">
+    <p class="kicker"><a class="crumb" href="/blog/">Blog</a> / {post.tag}</p>
+    <h1>{post.title}</h1>
+    <div class="post-detail-meta">
+      <span class="tag">{post.tag}</span>
+      <span class="post-date">{post.dateLabel}</span>
+      {game && <a class="game-link-pill" href={`/juegos/${game.id}/`}>Juego: {game.title}</a>}
+    </div>
+    <div class="post-body reveal">
+      <Content />
+    </div>
+
+    {game && (
+      <aside class="related-game-inline reveal delay-1">
+        <img src={game.image} alt={game.title} loading="lazy" />
+        <div>
+          <p class="kicker">Relacionado</p>
+          <h2>{game.title}</h2>
+          <p>{game.description}</p>
+          <a class="btn small" href={`/juegos/${game.id}/`}>Ver juego</a>
+        </div>
+      </aside>
+    )}
+  </article>
+
+  <section class="related-section">
+    <div class="section-head">
+      <p class="kicker">Seguí leyendo</p>
+      <h2>Más publicaciones</h2>
+    </div>
+    {related.length > 0 ? (
+      <div class="blog-grid related-grid">
+        {related.map((item) => <PostCard post={item} />)}
+      </div>
+    ) : (
+      <div class="empty-state compact">
+        <p>No hay publicaciones relacionadas por ahora.</p>
+        <a class="btn small" href="/blog/">Volver al blog</a>
+      </div>
+    )}
+  </section>
+</PageLayout>

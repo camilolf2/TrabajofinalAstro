@@ -1,0 +1,45 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+---
+<PageLayout title="Contacto | GalaxyTrail" description="Escribile al equipo de GalaxyTrail." active="contacto">
+  <div class="contact-page">
+    <h1>Contáctanos</h1>
+    <p class="contact-sub">¡Nos encantaría saber de ti! Completá el formulario y te respondemos a la brevedad.</p>
+    <p class="press">Gerente de Relaciones Públicas y Medios: press@galaxytrail.example.com</p>
+
+    <form id="contactForm" class="form">
+      <div class="row">
+        <div class="field">
+          <label for="firstName">Nombre *</label>
+          <input type="text" id="firstName" name="firstName" required />
+        </div>
+        <div class="field">
+          <label for="lastName">Apellido *</label>
+          <input type="text" id="lastName" name="lastName" required />
+        </div>
+      </div>
+      <div class="field">
+        <label for="company">Empresa</label>
+        <input type="text" id="company" name="company" />
+      </div>
+      <div class="field">
+        <label for="phone">Teléfono</label>
+        <input type="tel" id="phone" name="phone" />
+      </div>
+      <div class="field">
+        <label for="message">Mensaje *</label>
+        <textarea id="message" name="message" rows="4" required></textarea>
+      </div>
+      <button type="submit" class="btn small">Enviar mensaje</button>
+      <p class="form-ok" hidden>✓ ¡Gracias! Tu mensaje fue enviado (demo, sin backend).</p>
+    </form>
+  </div>
+
+  <script>
+    import { bindDemoForm } from '../../lib/demo-form';
+
+    document.addEventListener('astro:page-load', () => {
+      bindDemoForm(document.getElementById('contactForm') as HTMLFormElement | null);
+    });
+  </script>
+</PageLayout>

@@ -1,0 +1,111 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PostCard from '../../components/PostCard.astro';
+import { byDateDesc, toGameCard, toPostCard } from '../../lib/content';
+
+const games = (await getCollection('games')).map(toGameCard);
+const gameMap = Object.fromEntries(games.map((g) => [g.id, g]));
+const sorted = (await getCollection('posts')).sort(byDateDesc).map(toPostCard);
+const featured = sorted.find((p) => p.featured) ?? sorted[0];
+const rest = sorted.filter((p) => p.id !== featured?.id);
+const tags = ['Todos', ...new Set(sorted.map((p) => p.tag))];
+const gameOptions = games.filter((g) => sorted.some((p) => p.gameId === g.id));
+const gameOf = (gameId?: string) => (gameId ? gameMap[gameId] ?? null : null);
+---
+<PageLayout title="Blog | GalaxyTrail" description="Noticias, diarios de desarrollo y novedades del estudio GalaxyTrail." active="blog">
+  <PageHero
+    kicker="Novedades"
+    title="Blog"
+    lead="Actualizaciones, diarios de desarrollo y noticias conectadas con nuestros juegos."
+  />
+
+  <section class="blog-page">
+    {!featured ? (
+      <div class="empty-state">
+        <p class="empty-icon" aria-hidden="true">◎</p>
+        <h2>Todavía no hay publicaciones</h2>
+        <p>Pronto vamos a compartir novedades, diarios de desarrollo y noticias del estudio.</p>
+        <a class="btn small" href="/juegos/">Explorar juegos</a>
+      </div>
+    ) : (
+      <>
+        <article class="post-featured reveal">
+          <div class="card-badges">
+            <span class="tag">{featured.tag}</span>
+            {gameOf(featured.gameId) && <a class="game-link-pill" href={`/juegos/${featured.gameId}/`}>{gameOf(featured.gameId)?.title}</a>}
+          </div>
+          <p class="post-date">{featured.dateLabel}</p>
+          <h2>{featured.title}</h2>
+          <p>{featured.excerpt}</p>
+          <a href={`/blog/${featured.id}/`} class="btn small">Leer más</a>
+        </article>
+
+        <div class="filters blog-filters" aria-label="Filtros del blog">
+          <label class="filter-field">
+            <span>Etiqueta</span>
+            <select id="post-tag">
+              {tags.map((tag) => <option value={tag}>{tag}</option>)}
+            </select>
+          </label>
+          <label class="filter-field">
+            <span>Juego</span>
+            <select id="post-game">
+              <option value="all">Todos</option>
+              {gameOptions.map((g) => <option value={g.id}>{g.title}</option>)}
+            </select>
+          </label>
+          <div class="filter-meta" aria-live="polite"><span id="post-count">{rest.length}</span> resultado(s)</div>
+        </div>
+
+        <div class="blog-grid" id="posts-grid">
+          {rest.map((post) => <PostCard post={post} game={gameOf(post.gameId)} />)}
+        </div>
+
+        <div id="posts-empty" class="empty-state" hidden>
+          <p class="empty-icon" aria-hidden="true">◎</p>
+          <h2>No hay publicaciones para ese filtro</h2>
+          <p>Probá con otra etiqueta u otro juego.</p>
+          <button id="posts-clear" class="btn small" type="button">Limpiar filtros</button>
+        </div>
+      </>
+    )}
+  </section>
+
+  <script>
+    document.addEventListener('astro:page-load', () => {
+      const tag = document.getElementById('post-tag') as HTMLSelectElement | null;
+      const game = document.getElementById('post-game') as HTMLSelectElement | null;
+      const grid = document.getElementById('posts-grid');
+      const empty = document.getElementById('posts-empty');
+      const count = document.getElementById('post-count');
+      const clear = document.getElementById('posts-clear');
+      const cards = Array.from(grid?.querySelectorAll<HTMLElement>('.post-card') ?? []);
+
+      function apply() {
+        const t = tag?.value || 'Todos';
+        const g = game?.value || 'all';
+        let visible = 0;
+        cards.forEach((card) => {
+          const matchT = t === 'Todos' || card.dataset.tag === t;
+          const matchG = g === 'all' || card.dataset.game === g;
+          const show = matchT && matchG;
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        if (count) count.textContent = String(visible);
+        if (empty) empty.hidden = visible !== 0;
+      }
+
+      tag?.addEventListener('change', apply);
+      game?.addEventListener('change', apply);
+      clear?.addEventListener('click', () => {
+        if (tag) tag.value = 'Todos';
+        if (game) game.value = 'all';
+        apply();
+      });
+      apply();
+    });
+  </script>
+</PageLayout>

@@ -1,0 +1,72 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+---
+<PageLayout title="Prensa | GalaxyTrail" description="Sumate a la lista de prensa de GalaxyTrail y recibí claves de análisis y comunicados." active="press">
+  <div class="press-page">
+    <h1>Información de Prensa</h1>
+    <p class="press-intro">Completá el formulario de abajo para sumarte a nuestra lista de prensa. Incluí tu sitio web y demás información de prensa. Los medios calificados serán incluidos en nuestras listas de distribución de claves de análisis y de comunicados de prensa.</p>
+
+    <form id="pressForm" class="form">
+      <div class="row">
+        <div class="field">
+          <label for="pressFirstName">Nombre *</label>
+          <input type="text" id="pressFirstName" name="firstName" required />
+        </div>
+        <div class="field">
+          <label for="pressLastName">Apellido *</label>
+          <input type="text" id="pressLastName" name="lastName" required />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="pressCompany">Nombre de la empresa *</label>
+        <input type="text" id="pressCompany" name="company" required />
+      </div>
+
+      <div class="field">
+        <label for="pressWebsite">URL del sitio web *</label>
+        <input type="url" id="pressWebsite" name="website" placeholder="http://www.nombredelsitio.tld" required />
+      </div>
+
+      <div class="field">
+        <label for="pressEmail">Correo electrónico *</label>
+        <input type="email" id="pressEmail" name="email" required />
+      </div>
+
+      <div class="field">
+        <label for="pressPhone">Número de teléfono</label>
+        <div class="phone-row">
+          <input type="tel" id="pressPhone" name="phone" />
+          <input type="text" id="pressExt" name="ext" placeholder="ext" aria-label="Extensión" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="pressLinkedin">Página de LinkedIn</label>
+        <input type="url" id="pressLinkedin" name="linkedin" />
+      </div>
+
+      <div class="field">
+        <label for="pressMessage">Mensaje *</label>
+        <textarea id="pressMessage" name="message" rows="4" placeholder="Incluí aquí información sobre tu publicación." required></textarea>
+      </div>
+
+      <div class="field check">
+        <input type="checkbox" id="pressVerify" name="verification" required />
+        <label for="pressVerify">Verificación *</label>
+      </div>
+      <p class="form-hint">Importante: Debés marcar la casilla de arriba para continuar.</p>
+
+      <button type="submit" class="btn small">Enviar formulario</button>
+      <p class="form-ok" hidden>✓ ¡Gracias! Tu formulario de prensa fue enviado (demo, sin backend).</p>
+    </form>
+  </div>
+
+  <script>
+    import { bindDemoForm } from '../../lib/demo-form';
+
+    document.addEventListener('astro:page-load', () => {
+      bindDemoForm(document.getElementById('pressForm') as HTMLFormElement | null);
+    });
+  </script>
+</PageLayout>

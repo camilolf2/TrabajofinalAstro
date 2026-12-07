@@ -1,0 +1,20 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import DealsPanel from '../../components/DealsPanel.astro';
+---
+<PageLayout title="Ofertas | GalaxyTrail" description="Ofertas de juegos para PC en vivo, desde la API pública de CheapShark." active="ofertas">
+  <PageHero
+    kicker="Datos en vivo · API externa"
+    title="Ofertas de juegos en PC"
+    lead="Precios de nuestros propios juegos, actualizados desde CheapShark. Filtrá por precio máximo u ordená por lo que más te interese."
+  />
+
+  <section class="catalog-wrap">
+    <DealsPanel filters />
+
+    <p class="api-source mt-10 text-center">
+      ¿Buscás algo de nuestro universo? <a class="crumb" href="/juegos/">Explorá nuestros juegos</a>.
+    </p>
+  </section>
+</PageLayout>

@@ -1,0 +1,98 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import GameCard from '../../components/GameCard.astro';
+import { toGameCard } from '../../lib/content';
+
+const games = (await getCollection('games')).map(toGameCard);
+const genres = [...new Set(games.map((g) => g.genre))];
+const statuses = [...new Set(games.map((g) => g.status))];
+---
+<PageLayout title="Juegos | GalaxyTrail" description="Explorá el catálogo de juegos de GalaxyTrail: plataformas de acción retro, puzles y más." active="games">
+  <PageHero
+    kicker="Catálogo"
+    title="Nuestros Juegos"
+    lead="Explorá nuestros títulos, filtrá por género o estado y entrá al detalle de cada proyecto."
+  />
+
+  <section class="catalog-wrap">
+    {games.length === 0 ? (
+      <div class="empty-state">
+        <p class="empty-icon" aria-hidden="true">◎</p>
+        <h2>Todavía no hay juegos publicados</h2>
+        <p>Cuando anunciemos nuevos títulos, van a aparecer en esta página.</p>
+        <a class="btn small" href="/blog/">Ir al blog</a>
+      </div>
+    ) : (
+      <>
+        <div class="filters" aria-label="Filtros de juegos">
+          <label class="filter-field">
+            <span>Género</span>
+            <select id="game-genre">
+              <option value="all">Todos</option>
+              {genres.map((genre) => <option value={genre}>{genre}</option>)}
+            </select>
+          </label>
+          <label class="filter-field">
+            <span>Estado</span>
+            <select id="game-status">
+              <option value="all">Todos</option>
+              {statuses.map((status) => <option value={status}>{status}</option>)}
+            </select>
+          </label>
+          <div class="filter-meta" aria-live="polite">
+            <span id="game-count">{games.length}</span> resultado(s)
+          </div>
+        </div>
+
+        <div class="games catalog-grid" id="games-grid">
+          {games.map((game) => <GameCard game={game} />)}
+        </div>
+
+        <div id="games-empty" class="empty-state" hidden>
+          <p class="empty-icon" aria-hidden="true">◎</p>
+          <h2>No encontramos juegos con ese filtro</h2>
+          <p>Probá con otro género o estado.</p>
+          <button id="games-clear" class="btn small" type="button">Limpiar filtros</button>
+        </div>
+      </>
+    )}
+  </section>
+
+  <script>
+    document.addEventListener('astro:page-load', () => {
+      const genre = document.getElementById('game-genre') as HTMLSelectElement | null;
+      const status = document.getElementById('game-status') as HTMLSelectElement | null;
+      const grid = document.getElementById('games-grid');
+      const empty = document.getElementById('games-empty');
+      const count = document.getElementById('game-count');
+      const clear = document.getElementById('games-clear');
+      const cards = Array.from(grid?.querySelectorAll<HTMLElement>('.game-card') ?? []);
+
+      function apply() {
+        const g = genre?.value || 'all';
+        const s = status?.value || 'all';
+        let visible = 0;
+        cards.forEach((card) => {
+          const matchG = g === 'all' || card.dataset.genre === g;
+          const matchS = s === 'all' || card.dataset.status === s;
+          const show = matchG && matchS;
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        if (count) count.textContent = String(visible);
+        if (empty) empty.hidden = visible !== 0;
+      }
+
+      genre?.addEventListener('change', apply);
+      status?.addEventListener('change', apply);
+      clear?.addEventListener('click', () => {
+        if (genre) genre.value = 'all';
+        if (status) status.value = 'all';
+        apply();
+      });
+      apply();
+    });
+  </script>
+</PageLayout>

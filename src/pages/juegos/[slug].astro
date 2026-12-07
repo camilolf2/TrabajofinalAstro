@@ -1,0 +1,108 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import StatusPill from '../../components/StatusPill.astro';
+import { bannerClass, byDateDesc, refId, toGameCard, toPostCard } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const [games, posts] = await Promise.all([getCollection('games'), getCollection('posts')]);
+
+  return games.map((entry) => {
+    const game = toGameCard(entry);
+    const relatedGames = games
+      .filter((g) => g.id !== entry.id && (g.data.genre === entry.data.genre || g.data.status === entry.data.status))
+      .slice(0, 2)
+      .map(toGameCard);
+    const relatedPosts = posts
+      .filter((p) => refId(p.data.game) === entry.id)
+      .sort(byDateDesc)
+      .map(toPostCard);
+
+    return { params: { slug: entry.id }, props: { game, relatedGames, relatedPosts } };
+  });
+}
+
+const { game, relatedGames, relatedPosts } = Astro.props;
+---
+<PageLayout title={`${game.title} | GalaxyTrail`} description={game.description} active="games">
+  <section class="detail-hero">
+    <p class="kicker"><a class="crumb" href="/juegos/">Juegos</a> / {game.genre}</p>
+    <h1>{game.title}</h1>
+    <p class="hero-lead">{game.longDescription}</p>
+    <div class="detail-actions">
+      <StatusPill status={game.status} />
+      <span class="detail-year">{game.releaseYear}</span>
+    </div>
+  </section>
+
+  <section class="detail-layout">
+    <div class="detail-media reveal">
+      <div class={bannerClass(game.theme)}>
+        <img src={game.image} alt={game.title} />
+      </div>
+    </div>
+
+    <div class="detail-panel reveal delay-1">
+      <p class="quote">"{game.tagline}"</p>
+      <h2>Ficha del juego</h2>
+      <dl class="detail-meta">
+        <div><dt>Género</dt><dd>{game.genre}</dd></div>
+        <div><dt>Estado</dt><dd>{game.status}</dd></div>
+        <div><dt>Lanzamiento</dt><dd>{game.releaseYear}</dd></div>
+        <div><dt>Plataformas</dt><dd>{game.platforms.join(', ')}</dd></div>
+      </dl>
+
+      <h3>Características</h3>
+      <ul class="feature-list">
+        {game.features.map((feature) => <li>{feature}</li>)}
+      </ul>
+      <a class="btn small" href="/juegos/">Volver al catálogo</a>
+    </div>
+  </section>
+
+  <section class="related-section">
+    <div class="section-head">
+      <p class="kicker">Más del universo {game.title}</p>
+      <h2>Noticias relacionadas</h2>
+    </div>
+    {relatedPosts.length > 0 ? (
+      <div class="blog-grid related-grid">
+        {relatedPosts.map((post) => <PostCard post={post} />)}
+      </div>
+    ) : (
+      <div class="empty-state compact">
+        <p class="empty-icon" aria-hidden="true">◎</p>
+        <h3>Todavía no hay noticias para este juego</h3>
+        <p>Cuando publiquemos novedades sobre {game.title}, van a aparecer acá.</p>
+        <a class="btn small" href="/blog/">Ir al blog</a>
+      </div>
+    )}
+  </section>
+
+  <section class="related-section">
+    <div class="section-head">
+      <p class="kicker">También te puede gustar</p>
+      <h2>Juegos relacionados</h2>
+    </div>
+    {relatedGames.length > 0 ? (
+      <div class="related-games">
+        {relatedGames.map((item) => (
+          <a class="related-game-card reveal" href={`/juegos/${item.id}/`}>
+            <img src={item.image} alt={item.title} loading="lazy" />
+            <div class="related-game-body">
+              <span class="tag">{item.genre}</span>
+              <h3>{item.title}</h3>
+              <p>{item.tagline}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div class="empty-state compact">
+        <p>No hay otros juegos relacionados por ahora.</p>
+        <a class="btn small" href="/juegos/">Ver catálogo completo</a>
+      </div>
+    )}
+  </section>
+</PageLayout>

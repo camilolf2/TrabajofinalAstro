@@ -1,0 +1,16 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/PageHero.astro';
+---
+<PageLayout title="Página no encontrada | GalaxyTrail" description="La página que buscás no existe en GalaxyTrail.">
+  <PageHero kicker="Error 404" title="Página no encontrada" lead="El enlace que seguiste no existe o cambió de lugar." />
+
+  <section class="catalog-wrap">
+    <div class="empty-state">
+      <p class="empty-icon" aria-hidden="true">?</p>
+      <h2>Nos perdimos en el espacio</h2>
+      <p>Volvé al inicio o explorá nuestros juegos y novedades.</p>
+      <a class="btn small" href="/">Ir al inicio</a>
+    </div>
+  </section>
+</PageLayout>
