@@ -1,0 +1,20 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  active?: string;
+}
+
+const { title, description, active } = Astro.props;
+---
+<BaseLayout title={title} description={description}>
+  <SiteHeader active={active} />
+  <main>
+    <slot />
+  </main>
+  <SiteFooter />
+</BaseLayout>

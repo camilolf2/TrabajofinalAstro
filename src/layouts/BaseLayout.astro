@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'GalaxyTrail, estudio independiente de videojuegos retro de plataformas y acción.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+    <ClientRouter />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <slot />
+
+    <script>
+      // Los listeners de ventana se registran una sola vez; los de página se
+      // registran en cada navegación (astro:page-load) porque ClientRouter
+      // reemplaza el DOM sin recargar el documento.
+      function checkReveal() {
+        const entrar = window.innerHeight * 0.9;
+        document.querySelectorAll<HTMLElement>('.reveal').forEach((el) => {
+          const top = el.getBoundingClientRect().top;
+          if (top < entrar) el.classList.add('visible');
+          else if (top >= window.innerHeight) el.classList.remove('visible');
+        });
+      }
+
+      window.addEventListener('scroll', checkReveal, { passive: true });
+      window.addEventListener('resize', checkReveal);
+
+      // ClientRouter reemplaza los atributos de <html> y pierde la clase "js"
+      // que activa las reglas del .reveal; se restaura antes de pintar.
+      document.addEventListener('astro:after-swap', () => {
+        document.documentElement.classList.add('js');
+      });
+
+      document.addEventListener('astro:page-load', () => {
+        const nav = document.getElementById('nav');
+        const menuBtn = document.getElementById('menu-btn');
+
+        menuBtn?.addEventListener('click', () => {
+          const abierto = nav?.classList.toggle('active') ?? false;
+          menuBtn.setAttribute('aria-expanded', String(abierto));
+        });
+
+        checkReveal();
+        requestAnimationFrame(() => requestAnimationFrame(checkReveal));
+      });
+    </script>
+  </body>
+</html>

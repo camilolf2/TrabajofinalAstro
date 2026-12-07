@@ -1,0 +1,40 @@
+---
+import type { GameView } from '../lib/content';
+import { bannerClass } from '../lib/content';
+import StatusPill from './StatusPill.astro';
+
+interface Props {
+  game: GameView;
+  variant?: 'full' | 'compact';
+}
+
+const { game, variant = 'full' } = Astro.props;
+const href = `/juegos/${game.id}/`;
+---
+<article class="game-card reveal" data-genre={game.genre} data-status={game.status}>
+  <a class="card-media-link" href={href} aria-label={`Ver detalle de ${game.title}`}>
+    <div class={bannerClass(game.theme)}>
+      <img src={game.image} alt={game.title} loading="lazy" />
+    </div>
+  </a>
+  <div class="game-body">
+    <div class="card-badges">
+      <span class="tag">{game.genre}</span>
+      <StatusPill status={game.status} />
+    </div>
+    <h3 class="card-title"><a href={href}>{game.title}</a></h3>
+    {variant === 'full' ? (
+      <>
+        <p class="quote">"{game.tagline}"</p>
+        <p>{game.description}</p>
+        <div class="card-meta">
+          <span>{game.releaseYear}</span>
+          <span>{game.platforms.length} plataforma(s)</span>
+        </div>
+      </>
+    ) : (
+      <p>{game.tagline}</p>
+    )}
+    <a href={href} class="btn small">Ver detalle</a>
+  </div>
+</article>

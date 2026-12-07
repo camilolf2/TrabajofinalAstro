@@ -1,0 +1,8 @@
+---
+interface Props {
+  status: string;
+}
+
+const { status } = Astro.props;
+---
+<span class:list={['status-pill', status === 'Disponible' ? 'is-live' : 'is-dev']}>{status}</span>
